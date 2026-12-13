@@ -14,15 +14,15 @@ jobs:
     runs-on: ${{ matrix.os }}  
     steps:
       - name: Setup cmake
-        uses: jwlawson/actions-setup-cmake@v1.9
+        uses: jwlawson/actions-setup-cmake@710e05536f2b819d5918f51a5de5b392e99bba3c # v1.9
         with:
           cmake-version: '3.16.x'
       - name: Download source
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
       - name: Install Crystal
-        uses: crystal-lang/install-crystal@v1
+        uses: crystal-lang/install-crystal@47f17b5ecff0cc09e96fa95f5220311329bf4bc8 # v1
       - name: Cache shards
-        uses: actions/cache@v2
+        uses: actions/cache@8492260343ad570701412c2f464a5877dc76bace # v2
         with:
           path: ./src/ext/lexbor-c
           key: ${{ runner.os }}-makefile-${{ hashFiles('./src/ext/Makefile') }}
